@@ -33,8 +33,8 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 if sys.platform == "win32" and not getattr(sys, "frozen", False):
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
+    if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"): sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from .analysis import PROMPT_VERSION, analyze_sample, build_analysis_stats, heuristic_analyze
 from .cleaner import clean

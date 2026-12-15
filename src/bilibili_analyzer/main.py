@@ -17,8 +17,8 @@ import os
 # 修复 Windows 控制台 GBK 编码问题（emoji 等字符无法在 GBK 下输出）
 if sys.platform == "win32":
     import io
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
+    if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"): sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from .config import Config
 from .fetcher import fetch_comments, extract_comment_texts, get_comment_count, calc_target_count

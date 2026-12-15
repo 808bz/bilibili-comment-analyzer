@@ -6,6 +6,8 @@
 
 [示例数据](docs/example.csv) · [离线报告](docs/report.md) · [桌面入口](docs/bili-tool-ui.png)
 
+[▶ 观看操作录屏 · 导入示例评论、离线分析与查看报告 · 14 秒](https://808bz.github.io/portfolio/demo-z/ba.mp4)
+
 ![视频分析与报告预览](docs/bili-tool.png)
 
 ## 为什么同时提供网页和桌面入口
@@ -30,6 +32,14 @@ python -m venv .venv
 ~~~
 
 在 output/ 最新的 pipeline 子目录打开 report_v1.md。示例使用 8 条虚构评论，去重后保留 7 条。离线规则给出正面 3 条、中性 2 条、负面 2 条。可对比[实际运行结果](docs/report.md)，理解从输入到输出发生了什么。
+
+## 复现录屏中的文件分析
+
+在仓库根目录执行以下命令，打开 http://127.0.0.1:5000 ，切换到「文件分析」，导入 docs/example.csv，选择离线启发式后开始分析。
+
+~~~powershell
+.\.venv\Scripts\python.exe -m bilibili_analyzer.web_v1
+~~~
 
 ## 视频链接分析
 
