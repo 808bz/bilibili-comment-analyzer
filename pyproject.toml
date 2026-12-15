@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bilibili-comment-analyzer"
+version = "0.1.0"
+description = "B站视频评论AI分析助手 —— 获取评论、调用AI分析、生成舆情报告"
+requires-python = ">=3.11"
+dependencies = [
+    "openpyxl>=3.1",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "openai>=1.0",          # DeepSeek 兼容 OpenAI SDK
+    "flask>=3.0",           # Web 界面
+    "markdown>=3.5",        # Markdown → HTML 转换
+    "pywebview>=5.0",       # 桌面原生窗口
+]
+
+[project.scripts]
+bili-analyze = "bilibili_analyzer.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
